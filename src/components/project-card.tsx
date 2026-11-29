@@ -17,12 +17,6 @@ type ProjectCardProps = {
 
 const stackBadgeLimit = 6
 
-/**
- * Project pane: browser-framed screenshot well over a metadata body. Wrapped by
- * <TiltCard> in the grid, so it reveals via the shared `cardReveal` variant and
- * leans toward the pointer on hover (chip/card grid archetype, ticket 07 —
- * mirrors the Skills section). The blurb rolls in word by word.
- */
 export function ProjectCard({ project }: ProjectCardProps) {
   const status = projectStatusMeta[project.status]
   const actions = getProjectActions(project)
