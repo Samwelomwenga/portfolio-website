@@ -26,7 +26,7 @@ export const recruiterQA: readonly RecruiterQA[] = [
     slug: "strongest-projects",
     question: "What are Samwel's strongest projects for a recruiter?",
     answer:
-      "His featured projects are Chalk App, a React Native and ASP.NET Core app live on the Play Store that tracks pool games and settles money-match math; Laneway, a kanban board app with a Next.js web app on an ASP.NET Core and PostgreSQL API, running in production on Terraform-managed infrastructure; and Weather App, a React and TypeScript forecast app built on the Open-Meteo APIs.",
+      "His featured projects are Chalk App, a React Native and ASP.NET Core app live on the Play Store that tracks pool games and settles money-match math; Laneway, a kanban board app where teams move task cards across lists, built as a Next.js web app on his own ASP.NET Core and PostgreSQL API and running in production on Terraform-managed infrastructure; and Weather App, a React and TypeScript forecast app built on the Open-Meteo APIs.",
     grounds: ["proj-chalk-app", "proj-laneway", "proj-weather-app"],
   },
   {

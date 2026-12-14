@@ -207,7 +207,7 @@ export const projects: readonly ProjectItem[] = [
   },
   {
     title: "Laneway",
-    blurb: "Kanban board app. People sign up, create workspaces and boards, and work with lists, cards, labels, checklists, attachments, comments, and copies. A Next.js web app runs on an ASP.NET Core and PostgreSQL REST API, both deployed to an Oracle Cloud VM behind a Cloudflare Tunnel.",
+    blurb: "Kanban board app for tracking a team's work. You set up a workspace, invite people, and move cards across lists as tasks progress. Each card keeps its due date, checklist, files, and discussion together, so nobody has to dig through chat to find them. The Next.js web app runs on an ASP.NET Core and PostgreSQL API hosted on an Oracle Cloud VM.",
     imageSrc: "/assets/image/laneway.png",
     kind: "web",
     typeLabel: "full stack",
@@ -220,8 +220,8 @@ export const projects: readonly ProjectItem[] = [
     },
     stack: ["Next.js", "TypeScript", "TanStack Query", ".NET Core", "Postgres", "Terraform", "EF Core", "Docker", "Playwright"],
     proofPoints: [
-      "The API sends each user's permissions as CASL rules, and the web app runs those rules instead of keeping its own copy.",
-      "Playwright end-to-end tests run the web app against the released API image and a real Postgres database on every code PR.",
+      "The web app never decides on its own who can edit what. The API sends each person's permissions as CASL rules, and the UI shows or hides actions from those same rules, so the two can't disagree.",
+      "Before a UI change merges, Playwright clicks through the real app against the released API and a real database. A change that breaks signing in or working on a board fails the PR instead of reaching users.",
       "Integration tests run against a real Postgres database in Testcontainers, and the access tests call every route once for each kind of caller.",
       "Auth targets OWASP ASVS 5.0 Level 2, and every unmet item is listed with the reason.",
       "Every PR runs CodeQL, Trivy, gitleaks, a vulnerable package check, and zizmor.",

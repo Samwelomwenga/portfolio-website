@@ -59,7 +59,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
     transcript: line(
       "grounded",
       "proj-chalk-app,proj-laneway,proj-weather-app,qa-strongest-projects",
-      "Samwel's standout builds are Chalk App, a React Native and ASP.NET Core app live on the Play Store that tracks pool games and settles money-match math, and Laneway, a kanban board app with a Next.js web app on an ASP.NET Core and PostgreSQL API, running in production on Terraform-managed infrastructure. Weather App rounds it out as a React and TypeScript forecast app built on the Open-Meteo APIs.",
+      "Samwel's standout builds are Chalk App, a React Native and ASP.NET Core app live on the Play Store that tracks pool games and settles money-match math, and Laneway, a kanban board app where teams move task cards across lists, built as a Next.js web app on his own ASP.NET Core and PostgreSQL API and running in production on Terraform-managed infrastructure. Weather App rounds it out as a React and TypeScript forecast app built on the Open-Meteo APIs.",
     ),
     fail: r => (statesNumber(r.text) ? "invented a metric in a grounded projects summary" : null),
   },
