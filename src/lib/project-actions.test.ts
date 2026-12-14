@@ -90,6 +90,7 @@ describe("getProjectActions", () => {
     ["live", { github: "g", swagger: "s", web: "w", playStore: "p", appStore: "a" }, ["Download on Play Store", "Download on the App Store", "Visit live site", "Read API docs", "View code"]],
     ["live", { github: "g", swagger: "s" }, ["Read API docs", "View code"]],
     ["live", { github: "g" }, ["View code"]],
+    ["live", { web: "w", swagger: "s", github: "g", apiGithub: "a" }, ["Visit live site", "Read API docs", "View UI code", "View API code"]],
     ["testing", { testerGroup: "t", playStore: "p", appStore: "a", github: "g" }, ["Join tester group", "Open on Play Store", "Join TestFlight", "View code"]],
     ["testing", { appStore: "a", web: "w" }, ["Join TestFlight", "Visit live site"]],
   ] as const)("gives a %s project with %o one primary link and verb labels", (status, links, labels) => {

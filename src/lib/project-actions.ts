@@ -4,7 +4,7 @@ import { Globe, Users } from "lucide-react"
 
 export type ProjectActionKey = keyof ProjectLinks
 
-const projectActionOrder = ["testerGroup", "playStore", "appStore", "web", "swagger", "github"] satisfies readonly ProjectActionKey[]
+const projectActionOrder = ["testerGroup", "playStore", "appStore", "web", "swagger", "github", "apiGithub"] satisfies readonly ProjectActionKey[]
 
 type ActionIcon = typeof SiGithub | typeof Globe
 
@@ -12,6 +12,7 @@ type ActionMeta = { label: string, Icon: ActionIcon, iconClass: string }
 
 const liveActionMeta = {
   github: { label: "View code", Icon: SiGithub, iconClass: "text-fg" },
+  apiGithub: { label: "View API code", Icon: SiGithub, iconClass: "text-fg" },
   swagger: { label: "Read API docs", Icon: SiSwagger, iconClass: "text-[#85EA2D]" },
   web: { label: "Visit live site", Icon: Globe, iconClass: "text-accent" },
   playStore: { label: "Download on Play Store", Icon: SiGoogleplay, iconClass: "text-[#00A0FF]" },
@@ -53,7 +54,8 @@ export function getProjectActions(project: ProjectItem): ProjectAction[] {
       if (!meta) {
         return []
       }
-      return [{ key, href, ...meta, testingCta: false }]
+      const label = key === "github" && project.links?.apiGithub ? "View UI code" : meta.label
+      return [{ key, href, ...meta, label, testingCta: false }]
     }
 
     const meta = { ...testingActionMeta[key as keyof typeof testingActionMeta] }

@@ -88,6 +88,8 @@ const SECTION_BUILDERS: readonly (() => string[])[] = [
         `Stack: ${project.stack.join(", ")}.`,
         project.links?.web && `Web: ${project.links.web}`,
         project.links?.github && `GitHub: ${project.links.github}`,
+        project.links?.apiGithub && `API GitHub: ${project.links.apiGithub}`,
+        project.links?.swagger && `API docs: ${project.links.swagger}`,
         ...evidenceLines(project),
       ]),
     ),

@@ -290,7 +290,7 @@ test.describe("terminal portfolio", () => {
   test("projects section lists the featured cards", async ({ page, isMobile }) => {
     await navigateToSection(page, "projects", isMobile)
     await expect(page.getByRole("heading", { name: "Chalk App" })).toBeVisible()
-    await expect(page.getByRole("heading", { name: "Laneway API" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Laneway" })).toBeVisible()
     await expect(page.getByRole("heading", { name: "Weather App" })).toBeVisible()
   })
 
@@ -311,9 +311,11 @@ test.describe("terminal portfolio", () => {
     const weatherCard = page.getByRole("article", { name: "Weather App" })
     await expect(weatherCard.getByRole("link", { name: "code" })).toHaveAttribute("href", "https://github.com/Samwelomwenga/weather-app")
 
-    const lanewayCard = page.getByRole("article", { name: "Laneway API" })
-    await expect(lanewayCard.getByRole("link", { name: "View code" })).toHaveAttribute("href", "https://github.com/Samwelomwenga/laneway-api")
+    const lanewayCard = page.getByRole("article", { name: "Laneway", exact: true })
+    await expect(lanewayCard.getByRole("link", { name: "Visit live site" })).toHaveAttribute("href", "https://laneway-app.samwelomwenga.com")
     await expect(lanewayCard.getByRole("link", { name: "Read API docs" })).toHaveAttribute("href", "https://laneway-api.samwelomwenga.com/scalar/v1")
+    await expect(lanewayCard.getByRole("link", { name: "View UI code" })).toHaveAttribute("href", "https://github.com/Samwelomwenga/laneway-ui")
+    await expect(lanewayCard.getByRole("link", { name: "View API code" })).toHaveAttribute("href", "https://github.com/Samwelomwenga/laneway-api")
   })
 
   test("contact form exposes labeled fields and a live status region", async ({ page, isMobile }) => {
