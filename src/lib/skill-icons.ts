@@ -14,6 +14,7 @@ import {
   SiReact,
   SiSupabase,
   SiTailwindcss,
+  SiTanstack,
   SiTerraform,
   SiTypescript,
 } from "@icons-pack/react-simple-icons"
@@ -46,4 +47,5 @@ export const skillIcons: Record<string, SkillIconEntry> = {
   "Firebase": { Icon: SiFirebase, iconClass: "text-[#DD2C00]" },
   "Docker": { Icon: SiDocker, iconClass: "text-[#2496ED]" },
   "Terraform": { Icon: SiTerraform, iconClass: "text-[#844FBA]" },
+  "TanStack Query": { Icon: SiTanstack, iconClass: "text-[#FF4154]" },
 }

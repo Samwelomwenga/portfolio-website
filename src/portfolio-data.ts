@@ -161,6 +161,7 @@ export type ProjectStatus = "live" | "testing"
  */
 export type ProjectLinks = {
   github?: string
+  apiGithub?: string
   swagger?: string
   web?: string
   testerGroup?: string
@@ -205,18 +206,22 @@ export const projects: readonly ProjectItem[] = [
     featured: true,
   },
   {
-    title: "Laneway API",
-    blurb: "REST API for a kanban board app. It handles workspaces, boards, lists, and cards, plus members with roles, comments, attachments, and an activity history. Built with ASP.NET Core and PostgreSQL, and deployed to an Oracle Cloud VM behind a Cloudflare Tunnel.",
-    imageSrc: "/assets/image/laneway-api.png",
-    kind: "backend",
-    typeLabel: "REST API",
+    title: "Laneway",
+    blurb: "Kanban board app. People sign up, create workspaces and boards, and work with lists, cards, labels, checklists, attachments, comments, and copies. A Next.js web app runs on an ASP.NET Core and PostgreSQL REST API, both deployed to an Oracle Cloud VM behind a Cloudflare Tunnel.",
+    imageSrc: "/assets/image/laneway.png",
+    kind: "web",
+    typeLabel: "full stack",
     status: "live",
     links: {
-      github: "https://github.com/Samwelomwenga/laneway-api",
+      web: "https://laneway-app.samwelomwenga.com",
       swagger: "https://laneway-api.samwelomwenga.com/scalar/v1",
+      github: "https://github.com/Samwelomwenga/laneway-ui",
+      apiGithub: "https://github.com/Samwelomwenga/laneway-api",
     },
-    stack: [".NET Core", "EF Core", "Postgres", "Docker", "Terraform"],
+    stack: ["Next.js", "TypeScript", "TanStack Query", ".NET Core", "Postgres", "Terraform", "EF Core", "Docker", "Playwright"],
     proofPoints: [
+      "The API sends each user's permissions as CASL rules, and the web app runs those rules instead of keeping its own copy.",
+      "Playwright end-to-end tests run the web app against the released API image and a real Postgres database on every code PR.",
       "Integration tests run against a real Postgres database in Testcontainers, and the access tests call every route once for each kind of caller.",
       "Auth targets OWASP ASVS 5.0 Level 2, and every unmet item is listed with the reason.",
       "Every PR runs CodeQL, Trivy, gitleaks, a vulnerable package check, and zizmor.",
