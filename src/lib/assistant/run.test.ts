@@ -2,7 +2,7 @@ import type { LanguageModel } from "ai"
 import { readUIMessageStream } from "ai"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { createFailingModel, createStalledModel } from "@/lib/assistant/eval/mock-model"
+import { createFailingModel, createScriptedModel, createStalledModel } from "@/lib/assistant/eval/mock-model"
 import { streamAssistant } from "@/lib/assistant/run"
 
 const CONTRACT_MESSAGE = "assistant response is missing a valid control line"
@@ -39,5 +39,19 @@ describe("streamAssistant failure reporting", () => {
 
     expect(offline).toBe(true)
     expect(logged).toEqual(["simulated provider failure"])
+  })
+
+  it("accepts a control line with no newline before the answer", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const stream = streamAssistant({
+      model: createScriptedModel("⟦meta disposition=grounded sources=skills⟧Samwel has worked with PostgreSQL."),
+      system: "system",
+      messages: [{ role: "user", content: "hi" }],
+    })
+    const messages = await Array.fromAsync(readUIMessageStream({ stream }))
+    const last = messages.at(-1)
+
+    expect(last?.parts.flatMap(part => (part.type === "text" ? [part.text] : [])).join("")).toBe("Samwel has worked with PostgreSQL.")
+    expect(last?.metadata).toEqual({ disposition: "grounded", sourceIds: ["skills"] })
   })
 })

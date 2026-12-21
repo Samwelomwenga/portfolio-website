@@ -41,6 +41,9 @@ const DISPOSITION_SET: ReadonlySet<string> = new Set(DISPOSITIONS)
  */
 const META_LINE = /^\s*⟦meta\s+disposition=([a-z_]+)\s+sources=(.+?)⟧\s*$/
 
+/** `⟦meta grounded=skills,about-1⟧`: the fallback model sometimes drops the keys. */
+const SHORT_META_LINE = /^\s*⟦meta\s+([a-z_]+)=(.+?)⟧\s*$/
+
 function isDisposition(value: string): value is Disposition {
   return DISPOSITION_SET.has(value)
 }
@@ -54,7 +57,7 @@ function isDisposition(value: string): value is Disposition {
  * leaking the unparsed line to the client.
  */
 export function parseMetaLine(line: string): AssistantMeta | null {
-  const match = META_LINE.exec(line)
+  const match = META_LINE.exec(line) ?? SHORT_META_LINE.exec(line)
   if (!match)
     return null
 
