@@ -9,7 +9,7 @@ import "server-only"
  * one place. Bump `ASSISTANT_LIMITS_VERSION` whenever any value below changes,
  * so enforcement paths and logs can pin the exact ruleset they applied.
  */
-export const ASSISTANT_LIMITS_VERSION = 2
+export const ASSISTANT_LIMITS_VERSION = 3
 
 const PROVIDER_TIMEOUT_MS = 11_000
 const FALLBACK_BUDGET_MS = 6_000
@@ -20,9 +20,9 @@ export const assistantLimits = {
   /** Target ceiling for the fully assembled prompt (system + context + prior turns + question). */
   promptInputTokenBudget: 6_000,
   /** Per browser session. */
-  perSession: { perMinute: 5, perDay: 25 },
+  perSession: { perMinute: 10, perDay: 40 },
   /** Per hashed client IP. */
-  perIpHash: { perMinute: 10, perDay: 80 },
+  perIpHash: { perMinute: 20, perDay: 100 },
   /**
    * Site-wide successful (HTTP 200) model calls per day. Research blessed a
    * 150–200 band; enforce at the conservative lower bound.

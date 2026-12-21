@@ -74,6 +74,7 @@ export async function POST(request: Request): Promise<Response> {
     ipHash: hashIp(clientIp(request)),
   })
   if (!decision.allowed) {
+    console.warn(`[assistant] rate limited: ${decision.scope} limit, retry in ${decision.retryAfterSeconds}s`)
     return jsonResponse(
       { status: "degraded", reason: "rate_limited", scope: decision.scope },
       429,
