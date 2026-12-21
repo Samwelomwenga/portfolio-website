@@ -9,7 +9,10 @@ import "server-only"
  * one place. Bump `ASSISTANT_LIMITS_VERSION` whenever any value below changes,
  * so enforcement paths and logs can pin the exact ruleset they applied.
  */
-export const ASSISTANT_LIMITS_VERSION = 1
+export const ASSISTANT_LIMITS_VERSION = 2
+
+const PROVIDER_TIMEOUT_MS = 11_000
+const FALLBACK_BUDGET_MS = 6_000
 
 export const assistantLimits = {
   /** Max characters accepted in a single visitor question; reject over-cap before any model call. */
@@ -29,7 +32,9 @@ export const assistantLimits = {
    * Abort the provider call after this many ms, then return offline/degraded.
    * Sits inside the frozen 10–12 s band.
    */
-  providerTimeoutMs: 11_000,
+  providerTimeoutMs: PROVIDER_TIMEOUT_MS,
+  /** How long the main model gets to start responding before the call moves to the fallback model. */
+  primaryFirstResponseMs: PROVIDER_TIMEOUT_MS - FALLBACK_BUDGET_MS,
 } as const
 
 export type AssistantLimits = typeof assistantLimits
