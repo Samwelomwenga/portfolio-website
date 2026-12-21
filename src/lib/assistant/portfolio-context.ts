@@ -52,6 +52,7 @@ const SECTION_BUILDERS: readonly (() => string[])[] = [
   () => [
     unit("profile", [
       `${profile.name} — ${profile.title}, based in ${profile.location}.`,
+      `Work mode: ${profile.workMode}. ${profile.timeZoneFlexibility}. Current time zone: ${profile.timeZone}.`,
       `Links: GitHub ${profile.githubUrl}, LinkedIn ${profile.linkedinUrl}, X ${profile.xUrl}.`,
     ]),
   ],

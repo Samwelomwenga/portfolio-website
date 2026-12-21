@@ -50,9 +50,20 @@ class AssistantAbortError extends Error {
   }
 }
 
+const LEADING_NEWLINE = /^[ \t]*\r?\n/
+
+/** The model sometimes starts the answer right after `⟧` with no newline. */
+function controlLineEnd(buffer: string): number {
+  const close = buffer.indexOf("⟧")
+  const newline = buffer.indexOf("\n")
+  if (close !== -1 && (newline === -1 || close < newline))
+    return close + 1
+  return newline
+}
+
 /**
  * A stream transform that consumes the model's leading `⟦meta …⟧` control line:
- * it buffers text deltas until the first newline, parses the line into
+ * it buffers text deltas until the control line ends, parses it into
  * `metaRef`, strips it from the visible stream, and forwards everything after
  * it untouched. All non-text parts pass through. A missing/invalid control line
  * emits an error part and suppresses all further output.
@@ -61,6 +72,7 @@ function metaStripper(metaRef: { value: AssistantMeta | null }): StreamTextTrans
   return () => {
     let buffer = ""
     let metaDone = false
+    let answerStarted = false
     let failed = false
 
     return new TransformStream<TextStreamPart<ToolSet>, TextStreamPart<ToolSet>>({
@@ -74,7 +86,15 @@ function metaStripper(metaRef: { value: AssistantMeta | null }): StreamTextTrans
           return
         }
         if (metaDone) {
-          controller.enqueue(part)
+          if (part.type !== "text-delta" || answerStarted) {
+            controller.enqueue(part)
+            return
+          }
+          const text = part.text.replace(LEADING_NEWLINE, "")
+          if (text) {
+            answerStarted = true
+            controller.enqueue({ ...part, text })
+          }
           return
         }
         if (part.type === "error") {
@@ -94,11 +114,11 @@ function metaStripper(metaRef: { value: AssistantMeta | null }): StreamTextTrans
         }
 
         buffer += part.text
-        const newline = buffer.indexOf("\n")
-        if (newline === -1)
+        const lineEnd = controlLineEnd(buffer)
+        if (lineEnd === -1)
           return // still accumulating the control line — emit nothing yet
 
-        const meta = parseMetaLine(buffer.slice(0, newline))
+        const meta = parseMetaLine(buffer.slice(0, lineEnd))
         if (!meta) {
           failed = true
           controller.enqueue({ type: "error", error: CONTRACT_ERROR })
@@ -107,10 +127,12 @@ function metaStripper(metaRef: { value: AssistantMeta | null }): StreamTextTrans
 
         metaRef.value = meta
         metaDone = true
-        const rest = buffer.slice(newline + 1)
+        const rest = buffer.slice(lineEnd).replace(LEADING_NEWLINE, "")
         buffer = ""
-        if (rest)
+        if (rest) {
+          answerStarted = true
           controller.enqueue({ ...part, text: rest })
+        }
       },
       flush(controller) {
         if (failed || metaDone)

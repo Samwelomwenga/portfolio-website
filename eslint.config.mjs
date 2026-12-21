@@ -51,6 +51,7 @@ export default antfu({
         "NEXT_PUBLIC_SITE_URL",
         "GOOGLE_GENERATIVE_AI_API_KEY",
         "ASSISTANT_MODEL",
+        "ASSISTANT_FALLBACK_MODEL",
         "ASSISTANT_EVAL_LIVE",
       ],
     }],

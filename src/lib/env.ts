@@ -24,13 +24,15 @@ export const publicEnv = {
 /** Default Gemini model when `ASSISTANT_MODEL` is unset (frozen by ticket 07). */
 const DEFAULT_MODEL = "gemini-3.5-flash"
 
+const DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+
 /**
  * Result of resolving the server-only assistant configuration. Discriminated on
  * `ok` so callers must handle the degraded branch explicitly rather than reading
  * a possibly-undefined key.
  */
 export type ServerConfig
-  = | { ok: true, apiKey: string, model: string }
+  = | { ok: true, apiKey: string, model: string, fallbackModel: string }
     | { ok: false, reason: "missing_config" }
 
 /**
@@ -49,7 +51,8 @@ export function getServerConfig(): ServerConfig {
   }
 
   const model = process.env.ASSISTANT_MODEL?.trim() || DEFAULT_MODEL
-  return { ok: true, apiKey, model }
+  const fallbackModel = process.env.ASSISTANT_FALLBACK_MODEL?.trim() || DEFAULT_FALLBACK_MODEL
+  return { ok: true, apiKey, model, fallbackModel }
 }
 
 /**

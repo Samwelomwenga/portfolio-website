@@ -1,6 +1,7 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google"
 import { createUIMessageStreamResponse } from "ai"
 
+import { withFallback } from "@/lib/assistant/fallback"
 import { assistantLimits } from "@/lib/assistant/limits"
 import { assembleMessages, estimateTokens, parseAssistantRequest } from "@/lib/assistant/messages"
 import { checkRateLimit, hashIp } from "@/lib/assistant/rate-limit"
@@ -73,6 +74,7 @@ export async function POST(request: Request): Promise<Response> {
     ipHash: hashIp(clientIp(request)),
   })
   if (!decision.allowed) {
+    console.warn(`[assistant] rate limited: ${decision.scope} limit, retry in ${decision.retryAfterSeconds}s`)
     return jsonResponse(
       { status: "degraded", reason: "rate_limited", scope: decision.scope },
       429,
@@ -91,7 +93,9 @@ export async function POST(request: Request): Promise<Response> {
   ])
 
   const stream = streamAssistant({
-    model: google(config.model),
+    model: withFallback(google(config.model), google(config.fallbackModel), {
+      firstResponseMs: assistantLimits.primaryFirstResponseMs,
+    }),
     system,
     messages,
     signal,
