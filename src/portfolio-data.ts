@@ -9,6 +9,9 @@ export const profile = {
   linkedinUrl: "https://www.linkedin.com/in/samwel-omwenga-7339b8215/",
   xUrl: "https://x.com/Samwel_codes",
   location: "Nairobi, Kenya",
+  workMode: "Open to remote work",
+  timeZone: "East Africa Time (UTC+3)",
+  timeZoneFlexibility: "Works with teams in any time zone",
   workspaceMeta: "portfolio / main / software-engineer",
 } as const
 

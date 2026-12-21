@@ -36,4 +36,11 @@ export const recruiterQA: readonly RecruiterQA[] = [
       "He holds the AWS Certified Cloud Practitioner and Kubernetes & Cloud Native Associate (KCNA) certifications, built platform services and portals at Africa Cloud Space, and runs Laneway on an Oracle Cloud VM provisioned with Terraform.",
     grounds: ["cert-aws-ccp", "cert-kcna", "exp-africa-cloud-space", "proj-laneway"],
   },
+  {
+    slug: "remote-work",
+    question: "Is Samwel open to remote work?",
+    answer:
+      "Yes. He is open to remote work and works with teams in any time zone. He is currently on East Africa Time (UTC+3). Start dates and other terms are best discussed with him directly.",
+    grounds: ["profile"],
+  },
 ]
