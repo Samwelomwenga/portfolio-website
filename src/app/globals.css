@@ -12,7 +12,7 @@
   --font-sans: var(--font-terminal);
 
   --color-shell: var(--shell);
-  --color-base: var(--bg);
+  --color-canvas: var(--bg);
   --color-surface: var(--surface);
   --color-panel: var(--panel);
   --color-fg: var(--fg);
